@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Solar System Orbits</title>
+    <style>
+        body { margin: 0; background: black; overflow: hidden; }
+        canvas { display: block; }
+        .info { 
+            position: absolute; 
+            top: 10px; 
+            left: 10px; 
+            color: white; 
+            font-family: Arial; 
+        }
+    </style>
+</head>
+<body>
+    <div class="info">Solar System Orbits - Inner Planets</div>
+    <canvas id="solarSystem"></canvas>
+
+    <script>
+        const canvas = document.getElementById('solarSystem');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        
+        const planets = [
+            { color: '#cccccc', radius: 3, orbitRadius: 60, speed: 0.04, name: 'Mercury' },
+            { color: '#ffffcc', radius: 5, orbitRadius: 90, speed: 0.03, name: 'Venus' },
+            { color: '#6666ff', radius: 6, orbitRadius: 120, speed: 0.02, name: 'Earth' },
+            { color: '#ff6666', radius: 4, orbitRadius: 160, speed: 0.015, name: 'Mars' }
+        ];
+        
+        let angles = [0, 0, 0, 0];
+        
+        function draw() {
+            // Clear canvas
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw orbits
+            planets.forEach(planet => {
+                ctx.strokeStyle = '#333333';
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, planet.orbitRadius, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+            
+            // Draw Sun
+            ctx.fillStyle = '#ffff00';
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 15, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Draw planets
+            planets.forEach((planet, index) => {
+                const x = centerX + planet.orbitRadius * Math.cos(angles[index]);
+                const y = centerY + planet.orbitRadius * Math.sin(angles[index]);
+                
+                ctx.fillStyle = planet.color;
+                ctx.beginPath();
+                ctx.arc(x, y, planet.radius, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Draw name
+                ctx.fillStyle = 'white';
+                ctx.font = '12px Arial';
+                ctx.fillText(planet.name, x + 8, y - 8);
+                
+                angles[index] += planet.speed;
+            });
+            
+            requestAnimationFrame(draw);
+        }
+        
+        draw();
+    </script>
+</body>
+</html>
